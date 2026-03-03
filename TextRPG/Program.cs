@@ -1,4 +1,6 @@
-﻿namespace TextRPG;
+﻿using System;
+
+namespace TextRPG;
 using TextRPG.Utils;
 using TextRPG.Data;
 
@@ -7,7 +9,7 @@ class Program
     static void Main(string[] args)
     {
         // 콘솔 인코딩 설정 (한글 지원)
-        Console.OutputEncoding = System.Text.Encoding.UTF8;
+        Console.OutputEncoding = System.Text.Encoding.UTF8; 
         
         
         // TODO : 저장된 게임 존재 여부 확인

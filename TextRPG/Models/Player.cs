@@ -76,6 +76,7 @@ public class Player : Character
             JobType.Wizard => 5,
             _ => 15
         };
+    
     #endregion
     
     #region 메서드
@@ -85,5 +86,7 @@ public class Player : Character
         base.DisplayInfo();
         Console.WriteLine($"골드: {Gold}");
     }
+    
     #endregion
+    
 }
