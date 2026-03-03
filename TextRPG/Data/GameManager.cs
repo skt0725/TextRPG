@@ -1,3 +1,5 @@
+using System;
+
 namespace TextRPG.Data;
 using TextRPG.Utils;
 using TextRPG.Models;
@@ -57,7 +59,7 @@ public class GameManager
     private void CreateCharacter()
     {
         // 이름 입력
-        Console.WriteLine("캐릭터의 이름을 입력하세요: ");
+        Console.Write("캐릭터의 이름을 입력하세요: ");
         string? name = Console.ReadLine(); // nullable 허용
 
         if (string.IsNullOrEmpty(name))
@@ -104,10 +106,12 @@ public class GameManager
         Console.WriteLine($"\n{name}님, {job} 직업으로 캐릭터가 생성되었습니다.");
         
         // 테스트 코드
-        Console.WriteLine($"Player HP:{Player.CurrentHp}");
-        Console.WriteLine($"Player MP:{Player.CurrentMp}");
-        Console.WriteLine($"Player Attack:{Player.AttackPower}");
-        Console.WriteLine($"Player Defense:{Player.Defense}");
+        // Console.WriteLine($"Player HP:{Player.CurrentHp}");
+        // Console.WriteLine($"Player MP:{Player.CurrentMp}");
+        // Console.WriteLine($"Player Attack:{Player.AttackPower}");
+        // Console.WriteLine($"Player Defense:{Player.Defense}");
+        
+        Player.DisplayInfo();
     }
     #endregion
 }
