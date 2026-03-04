@@ -1,4 +1,5 @@
 using System;
+using TextRPG.Systems;
 
 namespace TextRPG.Data;
 using TextRPG.Utils;
@@ -126,13 +127,10 @@ public class GameManager
         Enemy enemy = Enemy.CreateEnemy(Player.Level);
         enemy.DisplayInfo();
         
-        // 테스트 코드
-        // Console.WriteLine($"Player HP:{Player.CurrentHp}");
-        // Console.WriteLine($"Player MP:{Player.CurrentMp}");
-        // Console.WriteLine($"Player Attack:{Player.AttackPower}");
-        // Console.WriteLine($"Player Defense:{Player.Defense}");
+        // 전투 테스트
+        BattleSystem battleSystem = new BattleSystem();
+        bool playerWin = battleSystem.StartBattle(Player, enemy);
         
-        // Player.DisplayInfo();
         ConsoleUI.PressAnyKey();
     }
     #endregion
