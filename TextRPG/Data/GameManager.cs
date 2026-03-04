@@ -122,6 +122,10 @@ public class GameManager
         Player = new Player(name, job);
         Console.WriteLine($"\n{name}님, {job} 직업으로 캐릭터가 생성되었습니다.");
         
+        // 적 캐릭터 생성
+        Enemy enemy = Enemy.CreateEnemy(Player.Level);
+        enemy.DisplayInfo();
+        
         // 테스트 코드
         // Console.WriteLine($"Player HP:{Player.CurrentHp}");
         // Console.WriteLine($"Player MP:{Player.CurrentMp}");
@@ -147,7 +151,7 @@ public class GameManager
         Console.WriteLine("3. 상점");
         Console.WriteLine("4. 던전입장 (전투)");
         Console.WriteLine("5. 휴식 (HP/MP 회복)");
-        Console.WriteLine("6. 저장)");
+        Console.WriteLine("6. 저장");
         Console.WriteLine("0. 게임 종료");
         
         Console.Write("\n선택 (1-6): ");
