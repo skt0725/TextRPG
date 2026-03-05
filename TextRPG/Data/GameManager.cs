@@ -31,12 +31,19 @@ public class GameManager
     private GameManager()
     {
         // 클래스가 생성될 때 초기화 작업 수행
+        
+        // 전투 시스템 초기화
+        BattleSystem = new BattleSystem();
     }
     
     #endregion
     
     #region 프로퍼티
+    // 플레이어 캐릭터
     public Player? Player { get; private set; }
+    
+    // 전투 시스템
+    public BattleSystem BattleSystem { get; private set; }
     
     // 게임 실행 여부
     public bool IsRunning { get; private set; } = true; // true는 초깃값
@@ -123,13 +130,13 @@ public class GameManager
         Player = new Player(name, job);
         Console.WriteLine($"\n{name}님, {job} 직업으로 캐릭터가 생성되었습니다.");
         
-        // 적 캐릭터 생성
-        Enemy enemy = Enemy.CreateEnemy(Player.Level);
-        enemy.DisplayInfo();
-        
-        // 전투 테스트
-        BattleSystem battleSystem = new BattleSystem();
-        bool playerWin = battleSystem.StartBattle(Player, enemy);
+        // // 적 캐릭터 생성
+        // Enemy enemy = Enemy.CreateEnemy(Player.Level);
+        // enemy.DisplayInfo();
+        //
+        // // 전투 테스트
+        // BattleSystem battleSystem = new BattleSystem();
+        // bool playerWin = battleSystem.StartBattle(Player, enemy);
         
         ConsoleUI.PressAnyKey();
     }
@@ -168,7 +175,8 @@ public class GameManager
                 //TODO: 상점 기능 구현
                 break;
             case "4":
-                //TODO: 던전 입장 및 전투 기능 구현
+                // 던전 입장 및 전투 기능 구현
+                EnterDungeon();
                 break;
             case "5":
                 //TODO: 휴식 기능 구현 (HP/MP 회복)
@@ -186,6 +194,26 @@ public class GameManager
                 break;
         }
     }
+
+    #region 메뉴 기능
+    // 던전 입장
+    public void EnterDungeon()
+    {
+        Console.Clear();
+        Console.WriteLine("\n던전에 입장했습니다...");
+        
+        // 적 캐릭터 생성
+        Enemy enemy = Enemy.CreateEnemy(Player.Level);
+        ConsoleUI.PressAnyKey();
+        
+        // 전투 시작
+        BattleSystem.StartBattle(Player, enemy);
+        
+        Console.WriteLine("\n던전 탐험을 마치고 마을로 돌아갑니다...");
+        ConsoleUI.PressAnyKey();
+    }
+
+    #endregion
 
     #endregion
 }
