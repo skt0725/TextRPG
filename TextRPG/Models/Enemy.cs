@@ -33,7 +33,7 @@ public class Enemy : Character
         // 적 캐릭터의 스탯 (레벨에 비례하여 증가)
         int maxHp = 50 + (enemyLevel - 1) * 20;
         int maxMp = 20 + (enemyLevel - 1) * 10;
-        int attackPower = 10 + (enemyLevel - 1) * 5;
+        int attackPower = 20 + (enemyLevel - 1) * 5;
         int defense = 5 + (enemyLevel - 1) * 3;
         int goldReward = 30 + (enemyLevel - 1) * 10;
         
@@ -54,7 +54,24 @@ public class Enemy : Character
 
     public override int Attack(Character target)
     {
-        return target.TakeDamage(AttackPower);
+        // return target.TakeDamage(AttackPower);
+        
+        // 랜덤 공격력 부여
+        // 일반공격 (70% 확률) / 강한공격 (30% 확률)
+        Random random = new Random();
+
+        if (random.NextDouble() < 0.7)
+        {
+            // 일반 공격
+            return target.TakeDamage(AttackPower);
+        }
+        else
+        {
+            // 강한 공격 (1.5배 데미지)
+            Console.WriteLine($"{Name}의 강한 공격!");
+            int damage = (int) (AttackPower * 1.5);
+            return target.TakeDamage(damage);
+        }
     }
 
     #endregion
