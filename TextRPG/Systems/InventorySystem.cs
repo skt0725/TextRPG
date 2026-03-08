@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TextRPG.Models;
+using TextRPG.Utils;
 
 namespace TextRPG.Systems;
 
@@ -12,7 +13,6 @@ public class InventorySystem
 
     // 아이템 갯수 (읽기 전용)
     public int Count => Items.Count; // goes to
-
     
     #endregion
 
@@ -59,7 +59,7 @@ public class InventorySystem
             return;
         }
 
-        Console.WriteLine("\n[보유 아이템");
+        Console.WriteLine("\n[보유 아이템]");
         for (int i = 0; i < Items.Count; i++)
         {
             Console.Write($"[{i + 1}] ");
@@ -88,6 +88,7 @@ public class InventorySystem
                     break;
                 case "2":
                     // 아이템 버리기 로직
+                    DropItem();
                     break;
                 case "0":
                     return;
@@ -111,7 +112,7 @@ public class InventorySystem
         
         Console.Write("\n사용할 아이템 번호 (0:취소)> ");
 
-        if (int.TryParse(Console.ReadLine(), out int index) && index > 0 && index < Items.Count) // int.TryParse()는 문자열을 정수로 변환하려고 시도하는 메서드. 변환이 성공하면 true를 반환하고, 실패하면 false를 반환. 변환된 정수는 index 변수에 저장.
+        if (int.TryParse(Console.ReadLine(), out int index) && index > 0 && index <= Items.Count) // int.TryParse()는 문자열을 정수로 변환하려고 시도하는 메서드. 변환이 성공하면 true를 반환하고, 실패하면 false를 반환. 변환된 정수는 index 변수에 저장.
         {
             Item item = Items[index - 1];
             if (item.Use(player))
@@ -126,6 +127,34 @@ public class InventorySystem
         else if (index != 0)
         {
             Console.WriteLine("잘못된 선택입니다.");
+            ConsoleUI.PressAnyKey();
+        }
+    }
+
+    #endregion
+
+    #region 아이템 버리기
+
+    private void DropItem()
+    {
+        if (Items.Count != 0)
+        {
+            Console.WriteLine("\n버릴 아이템 번호 (0:취소)> ");
+
+            if (int.TryParse(Console.ReadLine(), out int index) && index > 0 && index <= Items.Count)
+            {
+                Item item = Items[index - 1];
+                Console.Write($"정말 {item.Name}을 버리겠습니까? (Y/N)> ");
+                if (Console.ReadLine()?.ToLower() == "y")
+                {
+                    RemoveItem(item);
+                }
+            }
+            else if (index != 0)
+            {
+                Console.WriteLine("잘못된 선택입니다.");
+                ConsoleUI.PressAnyKey();
+            }
         }
     }
 
