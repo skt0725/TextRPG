@@ -34,6 +34,7 @@ public class Equipment : Item
     public override bool Use(Player player)
     {
         // 장비 착용 로직 구현
+        player.EquipItem(this); // this는 자기 자신인 Equipment 객체를 의미
         return true;
     }
 
