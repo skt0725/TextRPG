@@ -222,10 +222,12 @@ public class GameManager
                 EnterDungeon();
                 break;
             case "5":
-                //TODO: 휴식 기능 구현 (HP/MP 회복)
+                //휴식 기능 구현 (HP/MP 회복)
+                Rest();
                 break;
             case "6":
-                //TODO: 게임 저장 기능 구현
+                //게임 저장 기능 구현
+                SaveGame();
                 break;
             case "0":
                 IsRunning = false;
@@ -237,6 +239,8 @@ public class GameManager
                 break;
         }
     }
+    
+    #endregion
 
     #region 메뉴 기능
     // 던전 입장
@@ -256,7 +260,53 @@ public class GameManager
         ConsoleUI.PressAnyKey();
     }
 
+    // 휴식 (HP/MP 회복)
+    private void Rest()
+    {
+        // 상수 (Constant) : compile-time 상수, 변경 불가능한 값 (readonly는 런타임 상수)
+        const int restCost = 50;
+
+        Console.Clear();
+        Console.WriteLine("\n여관에서 휴식을 취합니다...");
+        Console.WriteLine($"\n비용: {restCost} 골드");
+
+        if (Player.Gold < restCost)
+        {
+            Console.WriteLine("\n골드가 부족합니다.");
+            ConsoleUI.PressAnyKey();
+            return;
+        }
+        
+        Console.Write("\n휴식을 취하겠습니까? (Y/N): ");
+        if (Console.ReadLine()?.ToLower() == "y")
+        {
+            Player.SpendGold(restCost);
+            Player.HealHp(Player.MaxHp);
+            Player.HealMp(Player.MaxMp);
+            Console.WriteLine("\n휴식을 취했습니다. HP와 MP 모두 회복습니다.");
+            ConsoleUI.PressAnyKey();
+        }
+    }
+    
     #endregion
+
+    #region 저장 기능
+
+    public void SaveGame()
+    {
+        if (Player == null || Inventory == null)
+        {
+            Console.WriteLine("\n저장할 게임 데이터가 없습니다.");
+            ConsoleUI.PressAnyKey();
+            return;
+        }
+
+        if (SaveLoadSystem.SaveGame(Player, Inventory))
+        {
+            Console.WriteLine("\n게임이 성공적으로 저장되었습니다.");
+            ConsoleUI.PressAnyKey();
+        }
+    }
 
     #endregion
 }
