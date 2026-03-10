@@ -28,8 +28,8 @@ public class PlayerData
     public int Gold { get; set; }
     
     // 장착 아이템
-    public string? EquipedWeaponName { get; set; }
-    public string? EquipedArmorName { get; set; }
+    public string? EquippedWeaponName { get; set; }
+    public string? EquippedArmorName { get; set; }
 }
 
 public class ItemData

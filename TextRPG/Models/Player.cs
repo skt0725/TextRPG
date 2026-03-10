@@ -10,9 +10,9 @@ public class Player : Character
     // 골드
     public int Gold { get; set; }
     // 장착 무기
-    public Equipment? EquipedWeapon { get; private set; }
+    public Equipment? EquippedWeapon { get; private set; }
     // 장착 방어구
-    public Equipment? EquipedArmor { get; private set; }
+    public Equipment? EquippedArmor { get; private set; }
     #endregion
 
     #region 생성자
@@ -85,24 +85,24 @@ public class Player : Character
         Console.WriteLine($"HP: {CurrentHp}/{MaxHp}");
         Console.WriteLine($"MP: {CurrentMp}/{MaxMp}");
 
-        int attackBonus = EquipedWeapon != null ? EquipedWeapon.AttackBonus : 0;
-        int defenseBonus = EquipedArmor != null ? EquipedArmor.DefenseBonus : 0;
+        int attackBonus = EquippedWeapon != null ? EquippedWeapon.AttackBonus : 0;
+        int defenseBonus = EquippedArmor != null ? EquippedArmor.DefenseBonus : 0;
         Console.WriteLine($"ATK: {AttackPower} (+{attackBonus})");
         Console.WriteLine($"DEF: {Defense} (+{defenseBonus})");
         Console.WriteLine($"골드: {Gold}");
         
         // 장착 아이템 목록
-        if (EquipedWeapon != null || EquipedArmor != null)
+        if (EquippedWeapon != null || EquippedArmor != null)
         {
             Console.WriteLine("\n[장착 중인 장비 목록]");
-            if (EquipedWeapon != null)
+            if (EquippedWeapon != null)
             {
-                Console.WriteLine($"무기: {EquipedWeapon.Name}");
+                Console.WriteLine($"무기: {EquippedWeapon.Name}");
             }
 
-            if (EquipedArmor != null)
+            if (EquippedArmor != null)
             {
-                Console.WriteLine($"방어구: {EquipedArmor.Name}");
+                Console.WriteLine($"방어구: {EquippedArmor.Name}");
             }
         }
     }
@@ -114,7 +114,7 @@ public class Player : Character
         int attackDamage = AttackPower;
         
         // null 병합 연산자 : a ?? b -> 왼쪽 a가 null이면 오른쪽값 b를 사용
-        attackDamage += EquipedWeapon?.AttackBonus ?? 0;
+        attackDamage += EquippedWeapon?.AttackBonus ?? 0;
 
         return target.TakeDamage(attackDamage);
     }
@@ -125,7 +125,7 @@ public class Player : Character
         
         // 스킬 공격 = 기본공격 1.5 데미지
         int totalDamage = AttackPower;
-        totalDamage += EquipedWeapon?.AttackBonus ?? 0;
+        totalDamage += EquippedWeapon?.AttackBonus ?? 0;
         totalDamage = (int ) (totalDamage * 1.5f);
         
         // MP 소모
@@ -159,12 +159,12 @@ public class Player : Character
         switch (newEquipment.Slot)
         {
             case EquipmentSlot.Weapon:
-                previousEquipment = EquipedWeapon;
-                EquipedWeapon = newEquipment;
+                previousEquipment = EquippedWeapon;
+                EquippedWeapon = newEquipment;
                 break;
             case EquipmentSlot.Armor:
-                previousEquipment = EquipedArmor;
-                EquipedArmor = newEquipment;
+                previousEquipment = EquippedArmor;
+                EquippedArmor = newEquipment;
                 break;
         }
         
@@ -182,12 +182,12 @@ public class Player : Character
         switch (slot)
         {
             case EquipmentSlot.Weapon:
-                equipment = EquipedWeapon;
-                EquipedWeapon = null;
+                equipment = EquippedWeapon;
+                EquippedWeapon = null;
                 break;
             case EquipmentSlot.Armor:
-                equipment = EquipedArmor;
-                EquipedArmor = null;
+                equipment = EquippedArmor;
+                EquippedArmor = null;
                 break;
         }
         

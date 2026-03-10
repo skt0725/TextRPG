@@ -160,11 +160,11 @@ public class InventorySystem
                     // 장착 해제 로직
                     if (item is Equipment equipment)
                     {
-                        if (equipment == player.EquipedWeapon)
+                        if (equipment == player.EquippedWeapon)
                         {
                             player.UnequipItem(EquipmentSlot.Weapon);
                         }
-                        else if (equipment == player.EquipedArmor)
+                        else if (equipment == player.EquippedArmor)
                         {
                             player.UnequipItem(EquipmentSlot.Armor);
                         }
